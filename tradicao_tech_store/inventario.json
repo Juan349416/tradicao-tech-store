@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "nome": "teclado",
+        "preco": 120.0,
+        "quantidade": 10
+    },
+    {
+        "id": 2,
+        "nome": "Mouse otico",
+        "preco": 82.0,
+        "quantidade": 15
+    },
+    {
+        "id": 3,
+        "nome": "Notebook Gamer Acer Nitro V15",
+        "preco": 6090.0,
+        "quantidade": 7
+    },
+    {
+        "id": 4,
+        "nome": "Monitor Gamer Samsung Odyssey G5, 32 ,qhd, 165hz,1ms,hdmi,dp Preto",
+        "preco": 1329.0,
+        "quantidade": 5
+    },
+    {
+        "id": 5,
+        "nome": "Monitor Gamer HQ Ultra 32\" Curvo 1ms, 180Hz",
+        "preco": 976.0,
+        "quantidade": 6
+    },
+    {
+        "id": 6,
+        "nome": "Monitor Gamer Mancer Horizon Z2, 27 Pol, VA, FHD, 100Hz",
+        "preco": 549.9,
+        "quantidade": 6
+    },
+    {
+        "id": 7,
+        "nome": "Teclado logico sem fio mais mouse optico",
+        "preco": 130.0,
+        "quantidade": 8
+    }
+]

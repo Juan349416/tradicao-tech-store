@@ -1,0 +1,550 @@
+<html >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <body>
+
+  <title>Tradição Tech Store — Inventário</title>
+  </body>
+
+  <style>
+
+    :root {
+      --brand:        #1a56db;
+      --brand-dark:   #1341a8;
+      --brand-light:  #e8effd;
+      --accent:       #f59e0b;
+      --danger:       #dc2626;
+      --success:      #16a34a;
+      --surface:      #f8fafc;
+      --border:       #e2e8f0;
+      --text-muted:   #64748b;
+      --radius:       10px;
+    }
+
+
+    body {
+      background: var(--surface);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+
+   .site-header {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  color: #f0dddd;
+  padding: 1.2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  box-shadow: 0 2px 12px rgba(26,86,219,.35);
+  text-align: center;
+}
+
+.site-header .grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.site-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -.5px;
+  margin: 0;
+}
+
+.site-header span {
+  font-size: 1.1rem;
+  opacity: .85;
+  display: block;
+  margin-top: 4px;
+}
+
+    nav.main-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    nav.main-nav ul {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: flex;
+      gap: .25rem;
+    }
+    nav.main-nav li a {
+      display: inline-flex;
+      align-items: 0;
+      gap: .4rem;
+      padding: .85rem 1.2rem;
+      font-size: .92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    nav.main-nav li a:hover {
+      color: var(--brand);
+    }
+    nav.main-nav li a.active {
+      color: var(--accent:);
+      border-bottom-color: var(--brand);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      box-shadow: 0 1px 6px rgba(0,0,0,.06);
+      margin-bottom: 1.5rem;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 1.25rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  align-items: end;
+  }
+
+   @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+  }
+    label {
+     display: flex;
+     flex-direction: column;
+     gap: .4rem;
+     font-weight: 600;
+     font-size: .92rem;
+    }
+    label small {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    input[type="text"],
+    input[type="number"] {
+      border-radius: 8px !important;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: .7rem 1.6rem;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      width: 100%;
+      justify-content: center;
+      margin-top: .25rem;
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-primary:active { transform: scale(.98); }
+
+   
+    .alert {
+      border-radius: 8px;
+      padding: .85rem 1.1rem;
+      font-size: .9rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+    }
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .alert-success {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+    .alert ul { margin: .3rem 0 0 1rem; padding: 0; }
+
+ 
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: 1rem;
+    }
+    .search-bar input {
+      flex: 1;
+      border-radius: 8px !important;
+      margin: 0;
+    }
+    .search-count {
+      font-size: .85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    table {
+      margin: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      width: 100%;
+    }
+    thead th {
+      background: #f1f5f9;
+      font-size: .82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--text-muted);
+      padding: .75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr {
+      transition: background .15s;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    tbody td {
+      padding: .75rem 1rem;
+      vertical-align: middle;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: .92rem;
+    }
+    .badge-id {
+      background: var(--brand-light);
+      color: var(--brand);
+      border-radius: 99px;
+      padding: .15rem .55rem;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .preco {
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .qtd-cell {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .btn-qty {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 28px; height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #374151;
+      transition: background .15s;
+      padding: 0;
+    }
+    .btn-qty:hover { background: #e2e8f0; }
+    .btn-qty.minus:hover { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+    .btn-qty.plus:hover { background: #dcfce7; color: var(--success); border-color: #bbf7d0; }
+    .qty-value {
+      min-width: 2.2rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    .btn-excluir {
+      background: none;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      border-radius: 6px;
+      padding: .3rem .7rem;
+      font-size: .82rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-excluir:hover { background: #fef2f2; }
+
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+    .empty-state .icon { font-size: 3rem; }
+    .empty-state p { margin: .5rem 0 0; font-size: .95rem; }
+
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+
+    mark {
+      background: #fef08a;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+  </style>
+</head>
+<body>
+
+
+<header class="site-header">
+  <div class="grid">
+    <h1>Tradição Tech Store</h1>
+    <span>Sistema de Gestão de Inventário</span>
+  </div>
+</header>
+
+
+<nav class="main-nav">
+  <ul>
+    <li>
+      <a href="{{ url_for('cadastro') }}" class="{{ 'active' if pagina == 'cadastro' else '' }}">
+        Cadastro de Produtos
+      </a>
+    </li>
+    <li>
+      <a href="{{ url_for('consulta') }}" class="{{ 'active' if pagina == 'consulta' else '' }}">
+         Consulta de Estoque
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<main class="container">
+
+  {% if pagina == 'cadastro' %}
+
+  <div class="card">
+    <h2 class="card-title"> Novo Produto</h2>
+
+    {% if erros %}
+    <div class="alert alert-error">
+      
+      <div>
+        <strong>Corrija os erros abaixo:</strong>
+        <ul>
+          {% for e in erros %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('adicionar') }}">
+      <div class="form-grid">
+        <div>
+          <label for="nome">
+            Nome do Produto 
+            <input type="text" id="nome" name="nome" placeholder=" Descrição do produto       " maxlength="200"
+                   value="{{ form_nome or '' }}" required />
+          </label>
+        </div>
+        <div>
+          <label for="preco">
+            Preço (R$) 
+            <input type="number" id="preco" name="preco" placeholder="0.00"
+                   step="0.01" min="0" value="{{ form_preco or '' }}" required />
+          </label>
+        </div>
+        <div>
+          <label for="quantidade">
+            Quantidade 
+            <input type="number" id="quantidade" name="quantidade" placeholder="0"
+                   min=">0" step="1" value="{{ form_quantidade or '' }}" required />
+          </label>
+        </div>
+      </div>
+      <div style="margin-top:1rem;">
+        <button type="submit" class="btn-primary"> Cadastrar Produto</button>
+      </div>
+    </form>
+  </div>
+
+ 
+  {% elif pagina == 'consulta' %}
+
+  {% if request.args.get('sucesso') %}
+  <div class="alert alert-success"> Produto cadastrado com sucesso</div>
+  {% endif %}
+
+  <div class="card">
+    <h2 class="card-title"> Estoque de Produtos</h2>
+
+    <!-- Bônus: Pesquisa dinâmica -->
+    <div class="search-bar">
+      <input type="text" id="pesquisa" placeholder=" Pesquisar produto pelo nome…" autocomplete="off"/>
+      <span class="search-count" id="contagem">
+        {{ produtos | length }} produto(s)
+      </span>
+    </div>
+
+    <div class="table-wrap">
+      <table role="grid" id="tabelaProdutos">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Quantidade</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="corpoTabela">
+          {% if produtos %}
+            {% for p in produtos %}
+            <tr data-nome="{{ p.nome | lower }}">
+              <td><span class="badge-id">#{{ p.id }}</span></td>
+              <td class="nome-produto">{{ p.nome }}</td>
+              <td class="preco">R$ {{ '%.2f' | format(p.preco) | replace('.', ',') }}</td>
+              <td>
+                <div class="qtd-cell">
+                  <form method="POST"
+                        action="{{ url_for('atualizar_quantidade', produto_id=p.id, acao='decrementar') }}"
+                        style="margin:0">
+                    <button type="submit" class="btn-qty minus"
+                            {% if p.quantidade <= 0 %}disabled{% endif %}>−</button>
+                  </form>
+                  <span class="qty-value">{{ p.quantidade }}</span>
+                  <form method="POST"
+                        action="{{ url_for('atualizar_quantidade', produto_id=p.id, acao='incrementar') }}"
+                        style="margin:0">
+                    <button type="submit" class="btn-qty plus">+</button>
+                  </form>
+                </div>
+              </td>
+              <td>
+                <form method="POST" action="{{ url_for('excluir', produto_id=p.id) }}"
+                      style="margin:0"
+                      onsubmit="return confirm('Excluir o produto \'{{ p.nome }}\'?')">
+                  <button type="submit" class="btn-excluir">Excluir</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5">
+                <div class="empty-state">
+                  
+                  <p>Nenhum produto cadastrado ainda.</p>
+                  <p><a href="{{ url_for('cadastro') }}">Cadastre o primeiro produto →</a></p>
+                </div>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% endif %}
+</main>
+
+<footer>
+  Tradição Tech Store &mdash; Sistema de Inventário &copy; 2026
+</footer>
+
+{% if pagina == 'consulta' %}
+<script>
+  const input = document.getElementById('pesquisa');
+  const contagem = document.getElementById('contagem');
+  const corpo = document.getElementById('corpoTabela');
+
+  let debounceTimer;
+
+  input.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => buscar(input.value.trim()), 250);
+  });
+
+  async function buscar(termo) {
+    try {
+      const res = await fetch(`/pesquisar?q=${encodeURIComponent(termo)}`);
+      const produtos = await res.json();
+
+      contagem.textContent = `${produtos.length} produto(s)`;
+
+      if (produtos.length === 0) {
+        corpo.innerHTML = `
+          <tr><td colspan="5">
+            <div class="empty-state">
+              
+              <p>Nenhum produto encontrado para "<strong>${termo}</strong>".</p>
+            </div>
+          </td></tr>`;
+        return;
+      }
+
+      const highlight = (txt) => termo
+        ? txt.replace(new RegExp(`(${termo})`, 'gi'), '<mark>$1</mark>')
+        : txt;
+
+      corpo.innerHTML = produtos.map(p => `
+        <tr>
+          <td><span class="badge-id">#${p.id}</span></td>
+          <td>${highlight(p.nome)}</td>
+          <td class="preco">R$ ${p.preco.toFixed(2).replace('.', ',')}</td>
+          <td>
+            <div class="qtd-cell">
+              <form method="POST"
+                    action="/atualizar_quantidade/${p.id}/decrementar"
+                    style="margin:0">
+                <button type="submit" class="btn-qty minus"
+                        ${p.quantidade === 0 ? 'disabled' : ''}>−</button>
+              </form>
+              <span class="qty-value">${p.quantidade}</span>
+              <form method="POST"
+                    action="/atualizar_quantidade/${p.id}/incrementar"
+                    style="margin:0">
+                <button type="submit" class="btn-qty plus">+</button>
+              </form>
+            </div>
+          </td>
+          <td>
+            <form method="POST" action="/excluir/${p.id}"
+                  style="margin:0"
+                  onsubmit="return confirm('Excluir o produto \'${p.nome}\'?')">
+              <button type="submit" class="btn-excluir">🗑 Excluir</button>
+            </form>
+          </td>
+        </tr>`).join('');
+    } catch(e) {
+      console.error('Erro na pesquisa:', e);
+    }
+  }
+</script>
+{% endif %}
+
+</body>
+</html>
